@@ -25,7 +25,7 @@ public class wallpaper {
     if (isDir) setWallpaperDirectory(wallpaperPath);
     else {
       setWallpaper(wallpaperPath);
-      fileio.updateWayfireConfig("swaybg -i \""+wallpaperPath+"\"");      
+      fileio.updateWayfireConfig("swaybg -i \""+f.getAbsolutePath()+"\"");
     }
   }
 
