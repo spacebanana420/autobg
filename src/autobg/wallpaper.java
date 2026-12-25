@@ -16,16 +16,17 @@ public class wallpaper {
     }
     
     File f = new File(wallpaperPath);
+    String fullPath = f.getAbsolutePath();
     boolean isFile = f.isFile();
     boolean isDir = f.isDirectory();
     if (!isFile && !isDir) {
       stdout.error("The wallpaper path "+wallpaperPath+" does not lead to a file or directory!");
       return;
     }
-    if (isDir) setWallpaperDirectory(wallpaperPath);
+    if (isDir) setWallpaperDirectory(fullPath);
     else {
       setWallpaper(wallpaperPath);
-      fileio.updateWayfireConfig("swaybg -i \""+f.getAbsolutePath()+"\"");
+      fileio.updateWayfireConfig("swaybg -i \""+fullPath+"\"");
     }
   }
 
