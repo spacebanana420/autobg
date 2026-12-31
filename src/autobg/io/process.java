@@ -6,13 +6,15 @@ import java.io.IOException;
 //Class for running external processes, in this case swaybg and pkill
 public class process {
 
-  private static String wallpaperMode = "fit"; //Default mode
+  private static String wallpaperMode = "fill"; //Default mode
   public static void setWallpaperMode() {
     String mode = cli.getWallpaperMode();
     if (mode == null) return;
     for (String acceptedMode : new String[]{"stretch", "fit", "fill", "center", "tile"}) {
-      if (mode.equals(acceptedMode)) wallpaperMode = mode;
-      return;
+      if (mode.equals(acceptedMode)){
+        wallpaperMode = mode;
+        return;
+      }
     }
     stdout.error("The provided wallpaper mode "+mode+" is not supported!\nUse one of the following modes: stretch, fit, fill, center, tile\nDefaulting to fill");
   }
@@ -20,7 +22,6 @@ public class process {
   
   //Runs swaybg in the background to set the wallpaper
   public static Process swaybg_setWallpaper(String wallpaperPath, Process previousInstance) {
-
     //Kill all previous swaybg instances and run the latest one
     if (previousInstance == null) {
       exec(true, "pkill", "-x", "swaybg");
