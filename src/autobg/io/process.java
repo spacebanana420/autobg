@@ -6,7 +6,7 @@ import java.io.IOException;
 //Class for running external processes, in this case swaybg and pkill
 public class process {
 
-  private static String wallpaperMode = "fill"; //Default mode
+  private static String wallpaperMode = "fit"; //Default mode
   public static void setWallpaperMode() {
     String mode = cli.getWallpaperMode();
     if (mode == null) return;
